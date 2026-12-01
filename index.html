@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="twilight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhakti Noor Jaap</title>
+
+  <!-- Google Fonts: Cinzel Decorative, Playfair Display, Plus Jakarta Sans, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. THREE VIBRANT THEMES (ROYAL TWILIGHT, SURYA LOTUS, KASHI RUDRA)
+       ========================================================================== */
+    :root,
+    [data-theme="twilight"] {
+      --bg-1: #0D0614;
+      --bg-2: #1C0A24;
+      --bg-radial: radial-gradient(circle at 50% 0%, rgba(255, 140, 26, 0.16), transparent 55%),
+                   radial-gradient(circle at 85% 30%, rgba(255, 77, 141, 0.12), transparent 45%);
+      --glass: rgba(30, 14, 42, 0.62);
+      --glass-strong: rgba(24, 10, 35, 0.86);
+      --glass-hover: rgba(45, 22, 62, 0.78);
+      --border: rgba(255, 209, 102, 0.22);
+      --border-strong: rgba(255, 140, 26, 0.55);
+      --accent: #FF8C1A;
+      --accent-2: #FFD166;
+      --accent-3: #FF4D8D;
+      --accent-text: #14071A;
+      --text: #FFF8EE;
+      --muted: #CBB7D4;
+      --bead-off: rgba(255, 209, 102, 0.22);
+      --bead-on: #FFD166;
+      --shadow-glow: 0 12px 40px -10px rgba(255, 140, 26, 0.25);
+    }
+
+    [data-theme="surya"] {
+      --bg-1: #FFFBF2;
+      --bg-2: #FCEEE3;
+      --bg-radial: radial-gradient(circle at 50% 0%, rgba(255, 140, 26, 0.18), transparent 55%),
+                   radial-gradient(circle at 85% 25%, rgba(225, 29, 72, 0.10), transparent 45%);
+      --glass: rgba(255, 253, 248, 0.78);
+      --glass-strong: rgba(255, 250, 242, 0.94);
+      --glass-hover: rgba(255, 244, 228, 0.95);
+      --border: rgba(234, 88, 12, 0.22);
+      --border-strong: rgba(234, 88, 12, 0.55);
+      --accent: #EA580C;
+      --accent-2: #D97706;
+      --accent-3: #E11D48;
+      --accent-text: #FFFFFF;
+      --text: #23120B;
+      --muted: #6E4F40;
+      --bead-off: rgba(234, 88, 12, 0.18);
+      --bead-on: #EA580C;
+      --shadow-glow: 0 12px 32px -10px rgba(234, 88, 12, 0.18);
+    }
+
+    [data-theme="rudra"] {
+      --bg-1: #090707;
+      --bg-2: #1A0D0A;
+      --bg-radial: radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.18), transparent 55%),
+                   radial-gradient(circle at 15% 40%, rgba(217, 107, 39, 0.14), transparent 45%);
+      --glass: rgba(28, 16, 13, 0.72);
+      --glass-strong: rgba(20, 11, 9, 0.90);
+      --glass-hover: rgba(42, 22, 17, 0.85);
+      --border: rgba(217, 107, 39, 0.28);
+      --border-strong: rgba(255, 87, 34, 0.65);
+      --accent: #FF5722;
+      --accent-2: #F59E0B;
+      --accent-3: #D96B27;
+      --accent-text: #FFFFFF;
+      --text: #FAF2EB;
+      --muted: #BBA397;
+      --bead-off: rgba(245, 158, 11, 0.2);
+      --bead-on: #FF5722;
+      --shadow-glow: 0 12px 40px -10px rgba(255, 87, 34, 0.28);
+    }
+
+    /* ==========================================================================
+       2. BASE LAYOUT, TYPOGRAPHY & REUSABLE GLASSMORPHIC PRIMITIVES
+       ========================================================================== */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-radial), linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      transition: color 0.3s ease, background 0.35s ease;
+    }
+
+    .font-display { font-family: 'Cinzel Decorative', 'Playfair Display', Georgia, serif; }
+    .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
+    .font-hi { font-family: 'Noto Sans Devanagari', sans-serif; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+    @media (min-width: 640px) {
+      .container { padding-inline: 1.5rem; }
+    }
+
+    .section-pad {
+      padding-block: 4rem;
+    }
+    @media (min-width: 768px) {
+      .section-pad { padding-block: 5.5rem; }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      border-color: var(--border-strong);
+      background: var(--glass-hover);
+      transform: translateY(-4px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 22px -6px var(--accent);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 28px -6px var(--accent);
+    }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-glass:hover {
+      border-color: var(--border-strong);
+      background: var(--glass-hover);
+    }
+    .btn-glass:active { transform: scale(0.97); }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 55%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ==========================================================================
+       3. AMBIENT FLOATING DIYA PARTICLES & 60FPS ANIMATIONS
+       ========================================================================== */
+    @keyframes floatParticle {
+      0%   { transform: translateY(105vh) translateX(0) scale(0.6); opacity: 0; }
+      15%  { opacity: 0.75; }
+      85%  { opacity: 0.65; }
+      100% { transform: translateY(-10vh) translateX(var(--drift, 30px)) scale(1.1); opacity: 0; }
+    }
+    .diya-particle {
+      position: fixed;
+      bottom: -20px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, var(--accent-2) 0%, var(--accent) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatParticle var(--dur, 14s) linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .animate-mandala { animation: spinSlow 46s linear infinite; }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px var(--accent)); }
+      50%      { filter: drop-shadow(0 0 22px var(--accent-2)); }
+    }
+    .animate-diya-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+    @keyframes countBounce {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+    .animate-count-bounce { animation: countBounce 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes shockwave {
+      0%   { transform: translate(-50%, -50%) scale(0.45); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
+    }
+    .shockwave-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      border: 2.5px solid var(--accent-2);
+      box-shadow: 0 0 24px var(--accent);
+      pointer-events: none;
+      animation: shockwave 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes riseMantra {
+      0%   { transform: translate(-50%, 0) scale(0.85); opacity: 0; }
+      18%  { opacity: 1; transform: translate(-50%, -26px) scale(1.08); }
+      100% { transform: translate(calc(-50% + var(--dx, 0px)), -155px) scale(1.12); opacity: 0; }
+    }
+    .mantra-float-fx {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent-2);
+      text-shadow: 0 0 14px var(--accent);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 25;
+      animation: riseMantra 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiBurst {
+      0%   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--cx)), calc(-50% + var(--cy))) rotate(320deg) scale(0.3); opacity: 0; }
+    }
+    .confetti-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 30;
+      animation: confettiBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Game Bubbles */
+    @keyframes floatBubbleUp {
+      0%   { transform: translateY(0) translateX(0) scale(0.92); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-440px) translateX(var(--sway, 35px)) scale(1.05); opacity: 0; }
+    }
+    .zen-bubble {
+      position: absolute;
+      bottom: -85px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      color: #FFFFFF;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset -6px -8px 16px rgba(0,0,0,0.28), inset 5px 6px 14px rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.28);
+      animation: floatBubbleUp var(--dur, 7.5s) linear forwards;
+    }
+    .zen-bubble:hover { filter: brightness(1.12); }
+
+    @keyframes popSpark {
+      0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.0); opacity: 0; }
+    }
+    .bubble-pop-fx {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      border: 3px solid var(--accent-2);
+      pointer-events: none;
+      animation: popSpark 0.4s ease-out forwards;
+    }
+
+    /* Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    .modal-backdrop {
+      background: rgba(8, 3, 12, 0.72);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+
+<body class="relative">
+  <!-- Ambient Floating Golden Diya Particles -->
+  <div id="ambient-particles" aria-hidden="true"></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" aria-live="polite" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+
+  <!-- =========================================================================
+       1. STICKY GLASSMORPHIC HEADER / NAVBAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-xl" style="background: var(--glass-strong); border-color: var(--border);">
+    <div class="container h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#counter" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+        <span class="w-10 h-10 rounded-full flex items-center justify-center animate-diya-glow" style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);">
+          <!-- Animated Glowing Diya & Lotus SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 6C20 13 18 17 18 21C18 24.3 20.7 27 24 27C27.3 27 30 24.3 30 21C30 17 28 13 24 6Z" fill="#FFD166"/>
+            <path d="M24 12C22 16 21 18.5 21 20.5C21 22.2 22.3 23.5 24 23.5C25.7 23.5 27 22.2 27 20.5C27 18.5 26 16 24 12Z" fill="#FFF8EE"/>
+            <path d="M9 28C11 36 17 40 24 40C31 40 37 36 39 28C34 30.5 29 31.5 24 31.5C19 31.5 14 30.5 9 28Z" fill="#FFF8EE" fill-opacity="0.92"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-sm sm:text-base tracking-wide block text-gradient">Bhakti Noor</span>
+          <span class="font-hi text-[11px] font-semibold block" style="color: var(--muted);">दिव्य ज्योति • नाम जप</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Primary Navigation">
+        <a href="#counter" class="px-3 py-1.5 rounded-full hover:opacity-100 transition-opacity" style="color: var(--text);" data-i18n="nav_counter">Counter</a>
+        <a href="#gods" class="px-3 py-1.5 rounded-full hover:opacity-100 transition-opacity" style="color: var(--muted);" data-i18n="nav_gods">All Gods</a>
+        <a href="#game" class="px-3 py-1.5 rounded-full hover:opacity-100 transition-opacity" style="color: var(--muted);" data-i18n="nav_game">Bubble Game</a>
+        <a href="#texts" class="px-3 py-1.5 rounded-full hover:opacity-100 transition-opacity" style="color: var(--muted);" data-i18n="nav_texts">Sacred Texts</a>
+        <a href="#names" class="px-3 py-1.5 rounded-full hover:opacity-100 transition-opacity" style="color: var(--muted);" data-i18n="nav_names">12 Naam</a>
+        <a href="#stats" class="px-3 py-1.5 rounded-full hover:opacity-100 transition-opacity" style="color: var(--muted);" data-i18n="nav_stats">Stats &amp; Streak</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full hover:opacity-100 transition-opacity" style="color: var(--muted);" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Sound, Theme Switcher, Language, Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <button id="nav-sound-btn" type="button" title="Toggle Temple Bell Sound" class="btn-glass w-9 h-9 rounded-full flex items-center justify-center">
+          <svg id="nav-sound-on" class="w-4 h-4" style="color: var(--accent-2);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.5 3.5a5 5 0 010 7"/></svg>
+          <svg id="nav-sound-off" class="w-4 h-4 hidden" style="color: var(--muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM17 9l4 4m0-4l-4 4"/></svg>
+        </button>
+
+        <button id="theme-cycle-btn" type="button" title="Switch Theme" class="btn-glass px-3 h-9 rounded-full flex items-center gap-1.5 text-xs font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, var(--accent), var(--accent-3));"></span>
+          <span id="theme-label" class="hidden sm:inline">Twilight</span>
+        </button>
+
+        <button id="lang-toggle-btn" type="button" title="Toggle Hindi / English" class="btn-glass w-9 h-9 rounded-full flex items-center justify-center text-xs font-hi font-bold">
+          अ
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open Menu" class="lg:hidden btn-glass w-9 h-9 rounded-full flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t px-4 py-3 space-y-1" style="background: var(--glass-strong); border-color: var(--border);">
+      <a href="#counter" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium">Counter</a>
+      <a href="#gods" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium">All Gods</a>
+      <a href="#game" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium">Bubble Game</a>
+      <a href="#texts" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium">Sacred Texts</a>
+      <a href="#names" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium">12 Naam</a>
+      <a href="#stats" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium">Stats &amp; Streak</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- =======================================================================
+         2. HERO & INTERACTIVE NAAM JAAP COUNTER (#counter)
+         ======================================================================= -->
+    <section id="counter" class="section-pad pt-8 sm:pt-12">
+      <div class="container flex flex-col items-center">
+        <!-- Hero Badge & Heading -->
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-[11px] font-bold uppercase tracking-[0.16em] mb-4" style="color: var(--accent-2);" data-i18n="hero_badge">
+          ✦ Sacred Digital Mala &amp; Devotional Sanctuary ✦
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl text-center font-bold tracking-wide text-gradient mb-2">
+         Bhakti Noor Naam Jaap
+        </h1>
+        <p class="text-xs sm:text-sm text-center max-w-lg mb-7" style="color: var(--muted);" data-i18n="hero_sub">
+          Tap the luminous orb or press Enter / Space to chant. Every breath is a sacred offering.
+        </p>
+
+        <!-- Prominent Deity Selector Bar -->
+        <button id="open-name-modal-btn" type="button" class="w-full max-w-lg glass-card glass-card-hover rounded-full px-4 py-3 flex items-center justify-between gap-3 mb-6 cursor-pointer">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff;">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg>
+            </span>
+            <span class="text-left min-w-0">
+              <span class="block text-[10px] uppercase tracking-widest font-bold" style="color: var(--muted);">Active Mantra</span>
+              <span id="selector-label" class="block font-semibold text-sm sm:text-base truncate" style="color: var(--text);">Shri Ram • श्री राम</span>
+            </span>
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold shrink-0" style="background: rgba(255,140,26,0.16); color: var(--accent-2);">
+            Change ▾
+          </span>
+        </button>
+
+        <!-- CENTERPIECE: LUMINOUS 108-BEAD MALA RING & ROTATING MANDALA HALO -->
+        <div
+          id="mala-orb-trigger"
+          role="button"
+          tabindex="0"
+          aria-label="Tap to count mantra"
+          class="relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] flex items-center justify-center select-none cursor-pointer focus:outline-none my-2"
+        >
+          <!-- Slowly Rotating Sacred Mandala Halo -->
+          <svg class="absolute inset-[-18px] w-[calc(100%+36px)] h-[calc(100%+36px)] opacity-25 animate-mandala pointer-events-none" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <circle cx="200" cy="200" r="186" stroke="url(#mandalaGrad)" stroke-width="1" stroke-dasharray="6 8"/>
+            <circle cx="200" cy="200" r="168" stroke="url(#mandalaGrad)" stroke-width="1.2" stroke-dasharray="2 6"/>
+            <g stroke="url(#mandalaGrad)" stroke-width="1">
+              <path d="M200 12 L212 42 L200 54 L188 42 Z"/>
+              <path d="M200 388 L212 358 L200 346 L188 358 Z"/>
+              <path d="M12 200 L42 212 L54 200 L42 188 Z"/>
+              <path d="M388 200 L358 212 L346 200 L358 188 Z"/>
+              <path d="M67 67 L94 82 L94 94 L82 94 Z"/>
+              <path d="M333 333 L306 318 L306 306 L318 306 Z"/>
+              <path d="M333 67 L306 82 L306 94 L318 94 Z"/>
+              <path d="M67 333 L94 318 L94 306 L82 306 Z"/>
+            </g>
+            <defs>
+              <linearGradient id="mandalaGrad" x1="0" y1="0" x2="400" y2="400">
+                <stop offset="0%" stop-color="#FFD166"/>
+                <stop offset="50%" stop-color="#FF8C1A"/>
+                <stop offset="100%" stop-color="#FF4D8D"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- 108-Bead Luminous Mala SVG (54 crisp beads mapped to 108 counts + Guru Bead) -->
+          <svg id="mala-svg" class="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 340 340" aria-hidden="true">
+            <defs>
+              <radialGradient id="orbInnerGrad" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="rgba(255, 209, 102, 0.16)"/>
+                <stop offset="100%" stop-color="rgba(255, 140, 26, 0.03)"/>
+              </radialGradient>
+              <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Frosted Inner Orb -->
+            <circle cx="170" cy="170" r="118" fill="url(#orbInnerGrad)" stroke="var(--border)" stroke-width="1.5"/>
+
+            <!-- Dynamic Beads Group -->
+            <g id="mala-beads"></g>
+
+            <!-- Glowing Golden Guru Bead at Bottom (6 o'clock) -->
+            <g transform="translate(170, 314)" filter="url(#goldGlow)">
+              <circle cx="0" cy="0" r="10.5" fill="var(--accent-2)" stroke="var(--accent)" stroke-width="2"/>
+              <circle cx="-3" cy="-3" r="3" fill="#FFFFFF" fill-opacity="0.7"/>
+            </g>
+          </svg>
+
+          <!-- Dynamic FX Layer (Shockwaves, Floating Mantras, Confetti) -->
+          <div id="orb-fx-layer" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+
+          <!-- Center Readout -->
+          <div class="relative z-10 text-center px-6">
+            <div id="orb-count" class="font-bold text-6xl sm:text-7xl leading-none tracking-tight text-gradient">0</div>
+            <div id="orb-sub" class="text-xs font-semibold uppercase tracking-widest mt-2" style="color: var(--muted);">of 108 • Mala 1</div>
+            <div class="w-12 h-px mx-auto my-3" style="background: var(--border-strong);"></div>
+            <div id="orb-hi" class="font-hi font-bold text-xl sm:text-2xl" style="color: var(--text);">श्री राम</div>
+            <div id="orb-en" class="text-xs font-medium mt-0.5" style="color: var(--muted);">Shri Ram</div>
+          </div>
+        </div>
+
+        <!-- Primary Tap Button -->
+        <button id="tap-chant-btn" type="button" class="btn-primary mt-5 mb-7 px-8 py-3 rounded-full text-sm sm:text-base flex items-center gap-2.5">
+          <span>✦</span>
+          <span data-i18n="tap_btn">Tap or Press Enter to Chant</span>
+          <span>✦</span>
+        </button>
+
+        <!-- Live Stats Bar: TODAY | MALA | TOTAL | TIMER -->
+        <div class="w-full max-w-xl glass-card rounded-2xl p-4 grid grid-cols-4 gap-2 text-center mb-4">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--muted);">TODAY</p>
+            <p id="stat-today" class="text-lg sm:text-2xl font-bold mt-0.5 text-gradient">0</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--muted);">MALA</p>
+            <p id="stat-mala" class="text-lg sm:text-2xl font-bold mt-0.5" style="color: var(--text);">0</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--muted);">TOTAL</p>
+            <p id="stat-total" class="text-lg sm:text-2xl font-bold mt-0.5" style="color: var(--text);">0</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--muted);">TIMER</p>
+            <p id="stat-timer" class="text-lg sm:text-2xl font-bold mt-0.5 tabular-nums" style="color: var(--accent-2);">00:00</p>
+          </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="w-full max-w-xl grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs font-semibold">
+          <button id="btn-undo" type="button" class="btn-glass rounded-xl py-2.5 px-2 flex flex-col items-center gap-1">
+            <span>↶</span><span>Undo</span>
+          </button>
+          <button id="btn-reset" type="button" class="btn-glass rounded-xl py-2.5 px-2 flex flex-col items-center gap-1">
+            <span>↺</span><span>Reset</span>
+          </button>
+          <button id="btn-target" type="button" class="btn-glass rounded-xl py-2.5 px-2 flex flex-col items-center gap-1" style="border-color: var(--border-strong); color: var(--accent-2);">
+            <span>◎</span><span id="target-label">Target 108</span>
+          </button>
+          <button id="btn-auto" type="button" class="btn-glass rounded-xl py-2.5 px-2 flex flex-col items-center gap-1">
+            <span>▶</span><span id="auto-label">Auto</span>
+          </button>
+          <button id="btn-countdown" type="button" class="btn-glass rounded-xl py-2.5 px-2 flex flex-col items-center gap-1">
+            <span>⏳</span><span id="countdown-label">Countdown</span>
+          </button>
+          <button id="btn-fullscreen" type="button" class="btn-glass rounded-xl py-2.5 px-2 flex flex-col items-center gap-1">
+            <span>⛶</span><span>Fullscreen</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. ALL GODS QUICK-CHANT SECTION (#gods)
+         ======================================================================= -->
+    <section id="gods" class="section-pad">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--accent-2);">Divine Sanctuaries</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2 text-gradient">All Gods Quick-Chant</h2>
+          <p class="text-sm mt-2" style="color: var(--muted);">Select your Ishta Devata to immediately begin chanting with live individual progress tracking.</p>
+        </div>
+
+        <div id="gods-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. INTERACTIVE "TAP THE MANTRA BUBBLES" ZEN GAME (#game)
+         ======================================================================= -->
+    <section id="game" class="section-pad">
+      <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--accent-2);">Meditative Play</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold mt-1 text-gradient">Tap the Mantra Bubbles</h2>
+            <p class="text-sm mt-1" style="color: var(--muted);">Pop glowing bubbles bearing <strong id="game-active-label" style="color: var(--text);">श्री राम</strong> — every pop adds +1 to your live Jaap counter.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="game-toggle-btn" type="button" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm">Start Bubbles</button>
+            <button id="game-fs-btn" type="button" class="btn-glass px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <div id="game-playfield" class="relative w-full h-[380px] sm:h-[430px] rounded-3xl glass-card overflow-hidden select-none">
+          <!-- Subtle Center Prompt -->
+          <div id="game-empty-prompt" class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
+            <p class="font-serif-title text-lg sm:text-xl font-semibold" style="color: var(--text); opacity: 0.85;">Press "Start Bubbles" to begin</p>
+            <p class="text-xs mt-1" style="color: var(--muted);">Each popped bubble increments your daily Mala count</p>
+          </div>
+          <!-- Floating Bubbles Container -->
+          <div id="game-bubbles-layer" class="absolute inset-0 overflow-hidden"></div>
+          <!-- Live Corner Counter Badge -->
+          <div class="absolute top-4 right-4 z-20 glass-card rounded-full px-4 py-1.5 text-xs font-bold flex items-center gap-2">
+            <span style="color: var(--muted);">Session Pops:</span>
+            <span id="game-pop-count" class="text-gradient text-sm">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. SACRED TEXTS READER (#texts)
+         ======================================================================= -->
+    <section id="texts" class="section-pad">
+      <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--accent-2);">Sacred Path</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold mt-1 text-gradient">Sacred Texts Reader</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="text-font-dec" type="button" class="btn-glass px-3.5 py-2 rounded-xl text-xs font-bold">A-</button>
+            <button id="text-font-inc" type="button" class="btn-glass px-3.5 py-2 rounded-xl text-xs font-bold">A+</button>
+            <button id="text-copy-btn" type="button" class="btn-primary px-4 py-2 rounded-xl text-xs">Copy Text</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" data-text-tab="ram-stuti" class="text-tab-btn btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-hi">श्री राम स्तुति</button>
+          <button type="button" data-text-tab="hanuman-chalisa" class="text-tab-btn btn-glass px-5 py-2.5 rounded-full text-xs sm:text-sm font-hi font-semibold">श्री हनुमान चालीसा</button>
+          <button type="button" data-text-tab="bajrang-baan" class="text-tab-btn btn-glass px-5 py-2.5 rounded-full text-xs sm:text-sm font-hi font-semibold">श्री बजरंग बाण</button>
+        </div>
+
+        <!-- Reader Card -->
+        <div id="sacred-text-card" class="glass-card rounded-3xl p-6 sm:p-8 md:p-10"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. 12 SACRED NAMES SECTION (#names)
+         ======================================================================= -->
+    <section id="names" class="section-pad">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--accent-2);">Dwadash Naam Stotra</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold mt-1 text-gradient">12 Sacred Names</h2>
+          <div class="inline-flex p-1.5 rounded-full glass-card mt-5 gap-1">
+            <button type="button" data-naam-tab="ram-12" class="naam-tab-btn btn-primary px-5 py-2 rounded-full text-xs sm:text-sm font-hi">श्री राम जी के 12 नाम</button>
+            <button type="button" data-naam-tab="hanuman-12" class="naam-tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-hi font-semibold cursor-pointer" style="color: var(--muted);">श्री हनुमान जी के 12 नाम</button>
+          </div>
+        </div>
+
+        <div id="twelve-naam-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. SADHANA STATS & STREAK SECTION (#stats)
+         ======================================================================= -->
+    <section id="stats" class="section-pad">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--accent-2);">Daily Sadhana</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold mt-1 text-gradient">Stats &amp; Streak</h2>
+        </div>
+
+        <!-- 4 Live Metric Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--muted);">Current Streak</p>
+            <p id="kpi-streak" class="text-3xl font-bold mt-2 text-gradient">0 days</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--muted);">Total Chants</p>
+            <p id="kpi-total" class="text-3xl font-bold mt-2" style="color: var(--text);">0</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--muted);">Malas Completed</p>
+            <p id="kpi-malas" class="text-3xl font-bold mt-2" style="color: var(--accent-2);">0</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider" style="color: var(--muted);">
+              <span>Today's Goal</span>
+              <span id="kpi-goal-pct" style="color: var(--accent-2);">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full mt-4 overflow-hidden" style="background: rgba(255,255,255,0.1);">
+              <div id="kpi-goal-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div>
+            </div>
+            <p id="kpi-goal-sub" class="text-[11px] mt-2" style="color: var(--muted);">0 / 108 chants</p>
+          </div>
+        </div>
+
+        <!-- 7-Day Animated Bar Chart -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-serif-title font-bold text-lg" style="color: var(--text);">Last 7 Days Sadhana</h3>
+            <span class="text-xs font-semibold" style="color: var(--muted);">Live Weekly Activity</span>
+          </div>
+          <div id="weekly-chart-bars" class="h-52 flex items-end justify-between gap-2 sm:gap-5 pt-6 pb-2 border-b" style="border-color: var(--border);"></div>
+          <div id="weekly-chart-labels" class="grid grid-cols-7 gap-2 sm:gap-5 pt-3 text-center text-xs font-semibold" style="color: var(--muted);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. VALIDATED PRAYER / CONTACT FORM (#contact)
+         ======================================================================= -->
+    <section id="contact" class="section-pad">
+      <div class="container max-w-2xl">
+        <div class="glass-card rounded-3xl p-6 sm:p-9">
+          <div class="text-center mb-6">
+            <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--accent-2);">Sacred Sankalp</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1 text-gradient">Prayer &amp; Contact</h2>
+            <p class="text-xs sm:text-sm mt-1.5" style="color: var(--muted);">Share your spiritual Sankalp, prayer intention, or feedback with us.</p>
+          </div>
+
+          <form id="sankalp-form" novalidate class="space-y-4">
+            <div>
+              <label for="f-name" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--muted);">Full Name</label>
+              <input id="f-name" type="text" placeholder="e.g. Aarav Sharma" class="w-full rounded-xl px-4 py-3 text-sm focus:outline-none" style="background: rgba(0,0,0,0.18); border: 1px solid var(--border); color: var(--text);" />
+              <p id="err-name" class="hidden text-xs mt-1 font-medium" style="color: #FB7185;"></p>
+            </div>
+
+            <div>
+              <label for="f-email" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--muted);">Email Address</label>
+              <input id="f-email" type="email" placeholder="you@example.com" class="w-full rounded-xl px-4 py-3 text-sm focus:outline-none" style="background: rgba(0,0,0,0.18); border: 1px solid var(--border); color: var(--text);" />
+              <p id="err-email" class="hidden text-xs mt-1 font-medium" style="color: #FB7185;"></p>
+            </div>
+
+            <div>
+              <label for="f-msg" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--muted);">Sankalp / Prayer Message</label>
+              <textarea id="f-msg" rows="4" placeholder="Write your prayer or Sankalp (minimum 10 characters)..." class="w-full rounded-xl px-4 py-3 text-sm focus:outline-none resize-none" style="background: rgba(0,0,0,0.18); border: 1px solid var(--border); color: var(--text);"></textarea>
+              <p id="err-msg" class="hidden text-xs mt-1 font-medium" style="color: #FB7185;"></p>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm sm:text-base">
+              Offer Sankalp ✦
+            </button>
+
+            <div id="form-success" class="hidden rounded-2xl p-4 text-center text-sm font-semibold" style="background: rgba(255, 209, 102, 0.14); border: 1px solid var(--accent-2); color: var(--accent-2);">
+              🙏 Your Sankalp has been offered with devotion. May divine grace illuminate your path.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       RESPONSIVE FOOTER
+       ========================================================================= -->
+  <footer class="relative z-10 border-t py-10" style="background: var(--glass-strong); border-color: var(--border);">
+    <div class="container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <span class="font-display font-bold text-lg text-gradient"> Bhakti Noor</span>
+        <p class="font-hi text-xs mt-1" style="color: var(--muted);">सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ॥</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs font-semibold" style="color: var(--muted);">
+        <a href="#counter" class="hover:underline">Counter</a>
+        <a href="#gods" class="hover:underline">All Gods</a>
+        <a href="#game" class="hover:underline">Bubble Game</a>
+        <a href="#texts" class="hover:underline">Sacred Texts</a>
+        <a href="#names" class="hover:underline">12 Naam</a>
+        <a href="#stats" class="hover:underline">Stats</a>
+        <a href="#contact" class="hover:underline">Contact</a>
+      </div>
+      <p class="text-xs" style="color: var(--muted);">© 2026 Bhakti Noor • Crafted with Bhakti</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: "CHOOSE A NAME" MODAL
+       ========================================================================= -->
+  <div id="name-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden" style="background: var(--glass-strong);">
+      <div class="px-6 pt-5 pb-3 flex items-center justify-between border-b" style="border-color: var(--border);">
+        <h2 class="font-serif-title font-bold text-xl" style="color: var(--text);">Choose a Name</h2>
+        <button id="close-name-modal" type="button" class="btn-glass w-9 h-9 rounded-full flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="px-6 pt-4 pb-2">
+        <input id="name-search" type="text" placeholder="Search mantra (e.g. Radha, Ram, Shiv, Hanuman)..." class="w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: var(--text);" />
+      </div>
+
+      <div id="name-list" class="px-6 py-2 overflow-y-auto custom-scroll flex-1 space-y-1.5"></div>
+
+      <div class="px-6 py-4 border-t" style="border-color: var(--border);">
+        <p class="text-[10px] font-bold uppercase tracking-widest mb-2" style="color: var(--muted);">Add Your Own Mantra</p>
+        <div class="flex gap-2">
+          <input id="custom-mantra-input" type="text" placeholder="Type custom mantra..." class="flex-1 rounded-xl px-4 py-2.5 text-sm focus:outline-none" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: var(--text);" />
+          <button id="add-mantra-btn" type="button" class="btn-primary px-5 py-2.5 rounded-xl text-sm">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: RESET CONFIRMATION MODAL (No confirm())
+       ========================================================================= -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl w-full max-w-sm p-6 text-center" style="background: var(--glass-strong);">
+      <h3 class="font-serif-title font-bold text-lg mb-2" style="color: var(--text);">Reset Counter?</h3>
+      <p class="text-xs sm:text-sm mb-5" style="color: var(--muted);">Reset the current Mala count for <strong id="reset-target-name" style="color: var(--accent-2);">Shri Ram</strong> back to 0?</p>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="reset-cancel" type="button" class="btn-glass rounded-xl py-2.5 text-sm font-semibold">Cancel</button>
+        <button id="reset-confirm" type="button" class="btn-primary rounded-xl py-2.5 text-sm">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. SACRED DATA CATALOG
+         ----------------------------------------------------------------------- */
+      const MANTRAS = [
+        { id: 'shri-ram', en: 'Shri Ram', hi: 'श्री राम' },
+        { id: 'radha-radha', en: 'Radha Radha', hi: 'राधा राधा' },
+        { id: 'ram-ram', en: 'Ram Ram', hi: 'राम राम' },
+        { id: 'shyam-shyam', en: 'Shyam Shyam', hi: 'श्याम श्याम' },
+        { id: 'krishna-krishna', en: 'Krishna Krishna', hi: 'कृष्ण कृष्ण' },
+        { id: 'hari-hari', en: 'Hari Hari', hi: 'हरि हरि' },
+        { id: 'shiv-shiv', en: 'Shiv Shiv', hi: 'शिव शिव' },
+        { id: 'sita-ram', en: 'Sita Ram', hi: 'सीता राम' },
+        { id: 'hanuman', en: 'Hanuman', hi: 'हनुमान' },
+        { id: 'har-har-mahadev', en: 'Har Har Mahadev', hi: 'हर हर महादेव' },
+        { id: 'om-namah-shivaya', en: 'Om Namah Shivaya', hi: 'ॐ नमः शिवाय' },
+        { id: 'om-namo-vasudevaya', en: 'Om Namo Bhagavate Vasudevaya', hi: 'ॐ नमो भगवते वासुदेवाय' },
+        { id: 'shri-radha', en: 'Shri Radha', hi: 'श्री राधा' },
+        { id: 'jai-hanuman', en: 'Jai Hanuman', hi: 'जय हनुमान' },
+        { id: 'om-sai-ram', en: 'Om Sai Ram', hi: 'ॐ साईं राम' },
+        { id: 'om-shanti', en: 'Om Shanti', hi: 'ॐ शांति शांति शांति' },
+        { id: 'samb-sadashiv', en: 'Samb Sadashiv', hi: 'साम्ब सदाशिव' },
+        { id: 'radhe-krishna', en: 'Radhe Krishna', hi: 'राधे कृष्ण' }
+      ];
+
+      const SIX_GODS = [
+        {
+          id: 'radha-radha', en: 'Radha Radha', hi: 'राधा राधा', sub: 'Prem & Bhakti',
+          svg: '<svg class="w-8 h-8" viewBox="0 0 48 48" fill="none"><path d="M24 8C18 16 14 23 14 29C14 34.5 18.5 39 24 39C29.5 39 34 34.5 34 29C34 23 30 16 24 8Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="27" r="4" fill="currentColor"/></svg>'
+        },
+        {
+          id: 'ram-ram', en: 'Ram Ram', hi: 'राम राम', sub: 'Dharma & Peace',
+          svg: '<svg class="w-8 h-8" viewBox="0 0 48 48" fill="none"><path d="M12 36C12 20 20 12 36 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="12" y1="36" x2="36" y2="12" stroke="currentColor" stroke-width="2"/><path d="M30 12H36V18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+          id: 'shyam-shyam', en: 'Shyam Shyam', hi: 'श्याम श्याम', sub: 'Divine Melody',
+          svg: '<svg class="w-8 h-8" viewBox="0 0 48 48" fill="none"><line x1="8" y1="32" x2="40" y2="16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="27" r="1.5" fill="#14071A"/><circle cx="24" cy="24" r="1.5" fill="#14071A"/><circle cx="30" cy="21" r="1.5" fill="#14071A"/></svg>'
+        },
+        {
+          id: 'krishna-krishna', en: 'Krishna Krishna', hi: 'कृष्ण कृष्ण', sub: 'Eternal Wisdom',
+          svg: '<svg class="w-8 h-8" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="24" cy="24" r="6" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/></svg>'
+        },
+        {
+          id: 'hari-hari', en: 'Hari Hari', hi: 'हरि हरि', sub: 'Supreme Preserver',
+          svg: '<svg class="w-8 h-8" viewBox="0 0 48 48" fill="none"><path d="M24 10C15 10 10 17 10 25C10 33 16 38 24 38C32 38 38 33 38 25C38 17 33 10 24 10Z" stroke="currentColor" stroke-width="2.2"/><path d="M24 16C19 16 16 20 16 25C16 30 20 33 24 33C28 33 31 30 31 26C31 23 28 21 25 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: 'shiv-shiv', en: 'Shiv Shiv', hi: 'शिव शिव', sub: 'Auspicious Stillness',
+          svg: '<svg class="w-8 h-8" viewBox="0 0 48 48" fill="none"><path d="M24 8V40M14 14C14 21 18 24 24 24C30 24 34 21 34 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="30" r="3" fill="currentColor"/></svg>'
+        }
+      ];
+
+      const SACRED_TEXTS = {
+        'ram-stuti': {
+          title: 'श्री राम स्तुति',
+          subtitle: 'गोस्वामी तुलसीदास कृत — Shri Ramchandra Kripalu Bhajuman',
+          sections: [{
+            heading: '॥ श्री राम स्तुति ॥',
+            verses: [
+              'श्री रामचन्द्र कृपालु भजुमन हरण भवभय दारुणम् ।\nनवकञ्ज लोचन कञ्जमुख कर कञ्ज पद कञ्जारुणम् ॥१॥',
+              'कन्दर्प अगणित अमित छवि नव नील नीरद सुन्दरम् ।\nपटपीत मानहुँ तडित रुचि शुचि नौमि जनक सुतावरम् ॥२॥',
+              'भजु दीनबन्धु दिनेश दानव दैत्य वंश निकन्दनम् ।\nरघुनन्द आनन्द कन्द कोसल चन्द्र दशरथ नन्दनम् ॥३॥',
+              'सिर मुकुट कुण्डल तिलक चारु उदारु अङ्ग विभूषणम् ।\nआजानु भुज शर चाप धर संग्राम जित खरदूषणम् ॥४॥',
+              'इति वदति तुलसीदास शंकर शेष मुनि मन रञ्जनम् ।\nमम हृदय कञ्ज निवास कुरु कामादि खलदल गञ्जनम् ॥५॥',
+              'मनु जाहिं राचेउ मिलिहि सो बरु सहज सुन्दर साँवरो ।\nकरुना निधान सुजान सीलु सनेहु जानत रावरो ॥',
+              'एहि भाँति गौरि असीस सुनि सिय सहित हियँ हरषीं अली ।\nतुलसी भवानिहि पूजि पुनि पुनि मुदित मन मन्दिर चली ॥'
+            ]
+          }]
+        },
+        'hanuman-chalisa': {
+          title: 'श्री हनुमान चालीसा',
+          subtitle: 'गोस्वामी तुलसीदास कृत — Complete 40 Chaupais & Dohas',
+          sections: [
+            {
+              heading: '॥ दोहा ॥',
+              verses: [
+                'श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि ।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि ॥',
+                'बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार ।\nबल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार ॥'
+              ]
+            },
+            {
+              heading: '॥ चौपाई ॥',
+              verses: [
+                'जय हनुमान ज्ञान गुन सागर । जय कपीस तिहुँ लोक उजागर ॥१॥',
+                'राम दूत अतुलित बल धामा । अञ्जनि-पुत्र पवनसुत नामा ॥२॥',
+                'महाबीर बिक्रम बजरङ्गी । कुमति निवार सुमति के सङ्गी ॥३॥',
+                'कञ्चन बरन बिराज सुबेसा । कानन कुण्डल कुञ्चित केसा ॥४॥',
+                'हाथ बज्र औ ध्वजा बिराजै । काँधे मूँज जनेऊ साजै ॥५॥',
+                'सङ्कर सुवन केसरीनन्दन । तेज प्रताप महा जग बन्दन ॥६॥',
+                'बिद्यावान गुनी अति चातुर । राम काज करिबे को आतुर ॥७॥',
+                'प्रभु चरित्र सुनिबे को रसिया । राम लखन सीता मन बसिया ॥८॥',
+                'सूक्ष्म रूप धरि सियहिं दिखावा । बिकट रूप धरि लङ्क जरावा ॥९॥',
+                'भीम रूप धरि असुर सँहारे । रामचन्द्र के काज सँवारे ॥१०॥',
+                'लाय सजीवन लखन जियाये । श्रीरघुबीर हरषि उर लाये ॥११॥',
+                'रघुपति कीन्ही बहुत बड़ाई । तुम मम प्रिय भरतहि सम भाई ॥१२॥',
+                'सहस बदन तुम्हरो जस गावैं । अस कहि श्रीपति कण्ठ लगावैं ॥१३॥',
+                'सनकादिक ब्रह्मादि मुनीसा । नारद सारद सहित अहीसा ॥१४॥',
+                'जम कुबेर दिगपाल जहाँ ते । कबि कोबिद कहि सके कहाँ ते ॥१५॥',
+                'तुम उपकार सुग्रीवहिं कीन्हा । राम मिलाय राज पद दीन्हा ॥१६॥',
+                'तुम्हरो मन्त्र बिभीषन माना । लङ्केस्वर भए सब जग जाना ॥१७॥',
+                'जुग सहस्र जोजन पर भानू । लील्यो ताहि मधुर फल जानू ॥१८॥',
+                'प्रभु मुद्रिका मेलि मुख माहीं । जलधि लाँघि गये अचरज नाहीं ॥१९॥',
+                'दुर्गम काज जगत के जेते । सुगम अनुग्रह तुम्हरे तेते ॥२०॥',
+                'राम दुआरे तुम रखवारे । होत न आज्ञा बिनु पैसारे ॥२१॥',
+                'सब सुख लहै तुम्हारी सरना । तुम रक्षक काहू को डर ना ॥२२॥',
+                'आपन तेज सम्हारो आपै । तीनों लोक हाँक तें काँपै ॥२३॥',
+                'भूत पिसाच निकट नहिं आवै । महाबीर जब नाम सुनावै ॥२४॥',
+                'नासै रोग हरै सब पीरा । जपत निरन्तर हनुमत बीरा ॥२५॥',
+                'सङ्कट तें हनुमान छुड़ावै । मन क्रम बचन ध्यान जो लावै ॥२६॥',
+                'सब पर राम तपस्वी राजा । तिन के काज सकल तुम साजा ॥२७॥',
+                'और मनोरथ जो कोई लावै । सोइ अमित जीवन फल पावै ॥२८॥',
+                'चारों जुग परताप तुम्हारा । है परसिद्ध जगत उजियारा ॥२९॥',
+                'साधु सन्त के तुम रखवारे । असुर निकन्दन राम दुलारे ॥३०॥',
+                'अष्ट सिद्धि नौ निधि के दाता । अस बर दीन जानकी माता ॥३१॥',
+                'राम रसायन तुम्हरे पासा । सदा रहो रघुपति के दासा ॥३२॥',
+                'तुम्हरे भजन राम को पावै । जनम जनम के दुख बिसरावै ॥३३॥',
+                'अन्त काल रघुबर पुर जाई । जहाँ जन्म हरि-भक्त कहाई ॥३४॥',
+                'और देवता चित्त न धरई । हनुमत सेइ सर्ब सुख करई ॥३५॥',
+                'सङ्कट कटै मिटै सब पीरा । जो सुमिरै हनुमत बलबीरा ॥३६॥',
+                'जै जै जै हनुमान गोसाईं । कृपा करहु गुरुदेव की नाईं ॥३७॥',
+                'जो सत बार पाठ कर कोई । छूटहि बन्दि महा सुख होई ॥३८॥',
+                'जो यह पढ़ै हनुमान चालीसा । होय सिद्धि साखी गौरीसा ॥३९॥',
+                'तुलसीदास सदा हरि चेरा । कीजै नाथ हृदय मँह डेरा ॥४०॥'
+              ]
+            },
+            {
+              heading: '॥ दोहा ॥',
+              verses: ['पवनतनय सङ्कट हरन, मङ्गल मूरति रूप ।\nराम लखन सीता सहित, हृदय बसहु सुर भूप ॥']
+            }
+          ]
+        },
+        'bajrang-baan': {
+          title: 'श्री बजरंग बाण',
+          subtitle: 'Sacred Protective Hymn to Shri Hanuman Ji',
+          sections: [
+            {
+              heading: '॥ दोहा ॥',
+              verses: ['निश्चय प्रेम प्रतीति ते, बिनय करैं सनमान ।\nतेहि के कारज सकल शुभ, सिद्ध करैं हनुमान ॥']
+            },
+            {
+              heading: '॥ चौपाई ॥',
+              verses: [
+                'जय हनुमन्त सन्त हितकारी । सुन लीजै प्रभु अरज हमारी ॥',
+                'जन के काज बिलम्ब न कीजै । आतुर दौरि महा सुख दीजै ॥',
+                'जैसे कूदि सिन्धु महिपारा । सुरसा बदन पैठि बिस्तारा ॥',
+                'आगे जाय लङ्किनी रोका । मारेहु लात गई सुरलोका ॥',
+                'जाय बिभीषन को सुख दीन्हा । सीता निरखि परमपद लीन्हा ॥',
+                'बाग उजारि सिन्धु महँ बोरा । अति आतुर जमकातर तोरा ॥',
+                'अक्षय कुमार मारि संहारा । लूम लपेटि लङ्क को जारा ॥',
+                'लाह समान लङ्क जरि गई । जय जय धुनि सुरपुर नभ भई ॥',
+                'अब बिलम्ब केहि कारन स्वामी । कृपा करहु उर अन्तर्यामी ॥',
+                'जय जय लखन प्रान के दाता । आतुर ह्वै दुख करहु निपाता ॥',
+                'जय हनुमान जयति बल-सागर । सुर-समूह-समरथ भट-नागर ॥',
+                'ॐ हनु हनु हनु हनुमन्त हठीले । बैरिहि मारु बज्र की कीले ॥',
+                'ॐ ह्नीं ह्नीं ह्नीं हनुमन्त कपीसा । ॐ हुं हुं हुं हनु अरि उर सीसा ॥',
+                'जय अञ्जनि कुमार बलवन्ता । शङ्करसुवन बीर हनुमन्ता ॥',
+                'बदन कराल काल-कुल-घालक । राम सहाय सदा प्रतिपालक ॥',
+                'भूत, प्रेत, पिसाच निसाचर । अगिन बेताल काल मारी मर ॥',
+                'इन्हें मारु, तोहि सपथ राम की । राखु नाथ मरजाद नाम की ॥',
+                'सत्य होहु हरि सपथ पाइ कै । राम दूत धरु मारु धाइ कै ॥',
+                'जय जय जय हनुमन्त अगाधा । दुख पावत जन केहि अपराधा ॥',
+                'पूजा जप तप नेम अचारा । नहिं जानत कछु दास तुम्हारा ॥',
+                'बन उपबन मग गिरि गृह माहीं । तुम्हरे बल हौं डरपत नाहीं ॥',
+                'जनकसुता हरि दास कहावौ । ताकी सपथ बिलम्ब न लावौ ॥',
+                'जै जै जै धुनि होत अकासा । सुमिरत होय दुसह दुख नासा ॥',
+                'चरन पकरि, कर जोरि मनावौं । यहि औसर अब केहि गोहरावौं ॥',
+                'उठु, उठु, चलु, तोहि राम दुहाई । पायँ परौं, कर जोरि मनाई ॥',
+                'ॐ चं चं चं चं चपल चलन्ता । ॐ हनु हनु हनु हनु हनुमन्ता ॥',
+                'ॐ हं हं हाँक देत कपि चञ्चल । ॐ सं सं सहमि पराने खल-दल ॥',
+                'अपने जन को तुरत उबारौ । सुमिरत होय आनन्द हमारौ ॥',
+                'यह बजरङ्ग-बाण जेहि मारै । ताहि कहौ फिरि कवन उबारै ॥',
+                'पाठ करै बजरङ्ग-बाण की । हनुमत रक्षा करै प्रान की ॥',
+                'यह बजरङ्ग बाण जो जापैं । तासों भूत-प्रेत सब काँपैं ॥',
+                'धूप देय जो जपै हमेशा । ताके तन नहिं रहै कलेशा ॥'
+              ]
+            },
+            {
+              heading: '॥ दोहा ॥',
+              verses: ['उर प्रतीति दृढ़, सरन ह्वै, पाठ करै धरि ध्यान ।\nबाधा सब हर, करैं सब काम सफल हनुमान ॥']
+            }
+          ]
+        }
+      };
+
+      const TWELVE_NAAM = {
+        'ram-12': [
+          { num: 1, hi: 'श्री राम', en: 'Shri Ram', meaning: 'The Supreme Reservoir of Bliss and Virtue' },
+          { num: 2, hi: 'रामभद्र', en: 'Ramabhadra', meaning: 'The Auspicious & Gentle Lord' },
+          { num: 3, hi: 'रामचन्द्र', en: 'Ramachandra', meaning: 'Radiant & Soothing Like the Full Moon' },
+          { num: 4, hi: 'शाश्वत', en: 'Shashwata', meaning: 'The Eternal and Imperishable One' },
+          { num: 5, hi: 'राजीवलोचन', en: 'Rajivalochana', meaning: 'The Lotus-Eyed Lord of Compassion' },
+          { num: 6, hi: 'श्रीमान', en: 'Shriman', meaning: 'Abode of Grace, Glory, and Fortune' },
+          { num: 7, hi: 'राजेन्द्र', en: 'Rajendra', meaning: 'The Sovereign King of All Kings' },
+          { num: 8, hi: 'रघुपुंगव', en: 'Raghupungava', meaning: 'Foremost Jewel of Raghu’s Dynasty' },
+          { num: 9, hi: 'जानकीवल्लभ', en: 'Janakivallabha', meaning: 'Beloved Consort of Mata Janaki' },
+          { num: 10, hi: 'जैत्र', en: 'Jaitra', meaning: 'Ever-Victorious Protector of Dharma' },
+          { num: 11, hi: 'जितामित्र', en: 'Jitamitra', meaning: 'Conqueror of All Adversaries & Inner Foes' },
+          { num: 12, hi: 'जनार्दन', en: 'Janardana', meaning: 'Savior and Refuge of All Living Beings' }
+        ],
+        'hanuman-12': [
+          { num: 1, hi: 'हनुमान', en: 'Hanuman', meaning: 'The Humble & Revered Devotee of Shri Ram' },
+          { num: 2, hi: 'अंजनीसुत', en: 'Anjanisuta', meaning: 'Beloved Son of Mata Anjani' },
+          { num: 3, hi: 'वायुपुत्र', en: 'Vayuputra', meaning: 'Son of the Wind God (Pavan Dev)' },
+          { num: 4, hi: 'महाबल', en: 'Mahabala', meaning: 'Possessor of Immeasurable Strength' },
+          { num: 5, hi: 'रामेष्ट', en: 'Rameshta', meaning: 'Most Dear and Beloved to Shri Ram' },
+          { num: 6, hi: 'फाल्गुनसख', en: 'Phalgunasakha', meaning: 'True Friend & Protector of Arjuna' },
+          { num: 7, hi: 'पिंगाक्ष', en: 'Pingaksha', meaning: 'One with Golden-Tawny Radiant Eyes' },
+          { num: 8, hi: 'अमितविक्रम', en: 'Amitavikrama', meaning: 'Of Boundless Valor and Courage' },
+          { num: 9, hi: 'उदधिक्रमण', en: 'Udadhi-Kramana', meaning: 'He Who Effortlessly Leapt Across the Ocean' },
+          { num: 10, hi: 'सीताशोकविनाशन', en: 'Sitashoka-Vinashana', meaning: 'Destroyer of Mata Sita’s Sorrow' },
+          { num: 11, hi: 'लक्ष्मणप्राणदाता', en: 'Lakshmana-Pranadata', meaning: 'Life-Giver to Shri Lakshmana via Sanjeevani' },
+          { num: 12, hi: 'दशग्रीवदर्पहा', en: 'Dashagriva-Darpaha', meaning: 'Destroyer of Ten-Headed Ravana’s Pride' }
+        ]
+      };
+
+      const THEMES = [
+        { id: 'twilight', label: 'Twilight' },
+        { id: 'surya', label: 'Surya Lotus' },
+        { id: 'rudra', label: 'Kashi Rudra' }
+      ];
+
+      const I18N = {
+        en: {
+          nav_counter: 'Counter', nav_gods: 'All Gods', nav_game: 'Bubble Game', nav_texts: 'Sacred Texts',
+          nav_names: '12 Naam', nav_stats: 'Stats & Streak', nav_contact: 'Contact',
+          hero_badge: '✦ Sacred Digital Mala & Devotional Sanctuary ✦',
+          hero_sub: 'Tap the luminous orb or press Enter / Space to chant. Every breath is a sacred offering.',
+          tap_btn: 'Tap or Press Enter to Chant'
+        },
+        hi: {
+          nav_counter: 'काउंटर', nav_gods: 'सभी देवता', nav_game: 'बबल खेल', nav_texts: 'पवित्र पाठ',
+          nav_names: '12 नाम', nav_stats: 'आंकड़े', nav_contact: 'संपर्क',
+          hero_badge: '✦ दिव्य डिजिटल माला एवं भक्ति साधना केंद्र ✦',
+          hero_sub: 'जप करने के लिए चक्र पर टैप करें या Enter / Space दबाएं।',
+          tap_btn: 'जप करने के लिए दबाएं'
+        }
+      };
+
+      /* -----------------------------------------------------------------------
+         2. STATE & PERSISTENCE
+         ----------------------------------------------------------------------- */
+      const STORE_KEY = 'bhakti noor';
+      const TARGETS = [108, 216, 1008];
+
+      function dayKey(d = new Date()) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      const defaultState = {
+        activeId: 'shri-ram',
+        customMantras: [],
+        favorites: ['shri-ram', 'radha-radha', 'hanuman'],
+        counts: {},
+        daily: {},
+        target: 108,
+        countdown: false,
+        sound: true,
+        theme: 'twilight',
+        lang: 'en'
+      };
+
+      let state = loadState();
+      let runtime = {
+        sessionSec: 0,
+        timerId: null,
+        autoId: null,
+        gameRunning: false,
+        gameSpawnId: null,
+        gamePops: 0,
+        textTab: 'ram-stuti',
+        textSize: 1.125,
+        naamTab: 'ram-12'
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          return raw ? { ...structuredClone(defaultState), ...JSON.parse(raw) } : structuredClone(defaultState);
+        } catch (e) { return structuredClone(defaultState); }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function allMantras() { return [...MANTRAS, ...state.customMantras]; }
+      function activeMantra() { return allMantras().find(m => m.id === state.activeId) || MANTRAS[0]; }
+      function grandTotal() { return Object.values(state.counts).reduce((a, b) => a + (b || 0), 0); }
+
+      /* -----------------------------------------------------------------------
+         3. AMBIENT PARTICLES, AUDIO CHIME & TOAST
+         ----------------------------------------------------------------------- */
+      function spawnAmbientParticles() {
+        const host = document.getElementById('ambient-particles');
+        host.innerHTML = '';
+        for (let i = 0; i < 18; i++) {
+          const p = document.createElement('span');
+          p.className = 'diya-particle';
+          const size = 3 + Math.random() * 5;
+          p.style.width = `${size}px`;
+          p.style.height = `${size}px`;
+          p.style.left = `${Math.random() * 100}%`;
+          p.style.setProperty('--dur', `${10 + Math.random() * 14}s`);
+          p.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 90)}px`);
+          p.style.animationDelay = `-${Math.random() * 16}s`;
+          host.appendChild(p);
+        }
+      }
+
+      let audioCtx = null;
+      function playTempleBell(isMala = false) {
+        if (!state.sound) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const freqs = isMala ? [528, 792, 1056] : [528, 1056];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime((isMala ? 0.08 : 0.045) / (idx + 1), now + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + (isMala ? 1.3 : 0.4));
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + (isMala ? 1.35 : 0.45));
+          });
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto glass-card rounded-2xl px-4 py-2.5 text-xs font-semibold flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2';
+        el.style.background = 'var(--glass-strong)';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent-2);"></span><span>${msg}</span>`;
+        root.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.remove(), 300);
+        }, 2600);
+      }
+
+      /* -----------------------------------------------------------------------
+         4. 108-BEAD LUMINOUS MALA RING & CORE CHANTING ENGINE
+         ----------------------------------------------------------------------- */
+      const BEAD_NODES = 54;
+      function buildMalaBeads() {
+        const g = document.getElementById('mala-beads');
+        g.innerHTML = '';
+        const cx = 170, cy = 170, r = 142;
+        for (let i = 0; i < BEAD_NODES; i++) {
+          const deg = 90 + (i / BEAD_NODES) * 360;
+          const rad = (deg * Math.PI) / 180;
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', (cx + r * Math.cos(rad)).toFixed(2));
+          c.setAttribute('cy', (cy + r * Math.sin(rad)).toFixed(2));
+          c.setAttribute('r', '4.8');
+          c.setAttribute('fill', 'var(--bead-off)');
+          g.appendChild(c);
+        }
+      }
+
+      function updateMalaRing(beadCount) {
+        const filled = Math.round((beadCount / 108) * BEAD_NODES);
+        const nodes = document.getElementById('mala-beads').querySelectorAll('circle');
+        nodes.forEach((c, idx) => {
+          const on = idx < filled;
+          c.setAttribute('fill', on ? 'var(--bead-on)' : 'var(--bead-off)');
+          c.setAttribute('r', idx === filled - 1 ? '6.4' : '4.8');
+          c.setAttribute('filter', on ? 'url(#goldGlow)' : '');
+        });
+      }
+
+      function ensureTimer() {
+        if (runtime.timerId) return;
+        runtime.timerId = setInterval(() => {
+          runtime.sessionSec++;
+          const m = String(Math.floor(runtime.sessionSec / 60)).padStart(2, '0');
+          const s = String(runtime.sessionSec % 60).padStart(2, '0');
+          document.getElementById('stat-timer').textContent = `${m}:${s}`;
+        }, 1000);
+      }
+
+      function triggerOrbEffects(hiText, isMala) {
+        const countEl = document.getElementById('orb-count');
+        countEl.classList.remove('animate-count-bounce');
+        void countEl.offsetWidth;
+        countEl.classList.add('animate-count-bounce');
+
+        const fx = document.getElementById('orb-fx-layer');
+        const ring = document.createElement('span');
+        ring.className = 'shockwave-ring';
+        fx.appendChild(ring);
+        setTimeout(() => ring.remove(), 760);
+
+        const floatTxt = document.createElement('span');
+        floatTxt.className = 'mantra-float-fx';
+        floatTxt.textContent = hiText;
+        floatTxt.style.setProperty('--dx', `${Math.round((Math.random() - 0.5) * 90)}px`);
+        fx.appendChild(floatTxt);
+        setTimeout(() => floatTxt.remove(), 1180);
+
+        if (isMala) {
+          const colors = ['#FFD166', '#FF8C1A', '#FF4D8D', '#FFFFFF'];
+          for (let i = 0; i < 24; i++) {
+            const sp = document.createElement('span');
+            sp.className = 'confetti-spark';
+            const angle = (Math.PI * 2 * i) / 24;
+            const dist = 95 + Math.random() * 85;
+            sp.style.background = colors[i % colors.length];
+            sp.style.setProperty('--cx', `${Math.round(Math.cos(angle) * dist)}px`);
+            sp.style.setProperty('--cy', `${Math.round(Math.sin(angle) * dist)}px`);
+            fx.appendChild(sp);
+            setTimeout(() => sp.remove(), 1100);
+          }
+        }
+      }
+
+      function chantOnce(fromGame = false) {
+        const m = activeMantra();
+        const dk = dayKey();
+        state.counts[m.id] = (state.counts[m.id] || 0) + 1;
+        state.daily[dk] = (state.daily[dk] || 0) + 1;
+        saveState();
+        ensureTimer();
+
+        const totalForMantra = state.counts[m.id];
+        const isMala = totalForMantra > 0 && totalForMantra % 108 === 0;
+        playTempleBell(isMala);
+        if (!fromGame) triggerOrbEffects(m.hi, isMala);
+
+        renderAllDynamicUI();
+        if (isMala) showToast(`✨ Mala ${Math.floor(totalForMantra / 108)} complete for ${m.en}!`);
+      }
+
+      function undoChant() {
+        const m = activeMantra();
+        if (!state.counts[m.id]) return;
+        state.counts[m.id]--;
+        const dk = dayKey();
+        if (state.daily[dk] > 0) state.daily[dk]--;
+        saveState();
+        renderAllDynamicUI();
+      }
+
+      /* -----------------------------------------------------------------------
+         5. RENDER ALL DYNAMIC SECTIONS
+         ----------------------------------------------------------------------- */
+      function computeStreak() {
+        let streak = 0;
+        const d = new Date();
+        if (!state.daily[dayKey(d)]) d.setDate(d.getDate() - 1);
+        while (state.daily[dayKey(d)] > 0) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function renderAllDynamicUI() {
+        const m = activeMantra();
+        const c = state.counts[m.id] || 0;
+        const bead = c % 108;
+        const malas = Math.floor(c / 108);
+        const todayCount = state.daily[dayKey()] || 0;
+        const totalAll = grandTotal();
+
+        // Counter UI
+        document.getElementById('selector-label').textContent = `${m.en} • ${m.hi}`;
+        document.getElementById('orb-hi').textContent = m.hi;
+        document.getElementById('orb-en').textContent = m.en;
+        document.getElementById('game-active-label').textContent = m.hi;
+
+        const orbVal = state.countdown ? Math.max(0, state.target - (c % state.target)) : bead;
+        document.getElementById('orb-count').textContent = orbVal;
+        document.getElementById('orb-sub').textContent = state.countdown
+          ? `left of ${state.target} • Mala ${malas + 1}`
+          : `of 108 • Mala ${malas + 1}`;
+
+        document.getElementById('stat-today').textContent = todayCount;
+        document.getElementById('stat-mala').textContent = malas;
+        document.getElementById('stat-total').textContent = totalAll;
+        document.getElementById('target-label').textContent = `Target ${state.target}`;
+        document.getElementById('countdown-label').textContent = state.countdown ? 'Countdown (On)' : 'Countdown';
+        document.getElementById('auto-label').textContent = runtime.autoId ? 'Auto (On)' : 'Auto';
+
+        updateMalaRing(bead === 0 && c > 0 ? 108 : bead);
+
+        // Gods Grid
+        const godsGrid = document.getElementById('gods-grid');
+        godsGrid.innerHTML = SIX_GODS.map(g => {
+          const gc = state.counts[g.id] || 0;
+          const active = g.id === state.activeId;
+          return `
+            <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between" style="${active ? 'border-color: var(--border-strong);' : ''}">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <span class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: rgba(255,140,26,0.14); color: var(--accent-2); border: 1px solid var(--border);">
+                  ${g.svg}
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: rgba(255,209,102,0.14); color: var(--accent-2);">
+                  ${gc} Chants
+                </span>
+              </div>
+              <div class="mb-5">
+                <h3 class="font-hi font-bold text-2xl" style="color: var(--text);">${g.hi}</h3>
+                <p class="font-serif-title font-semibold text-sm mt-0.5" style="color: var(--accent-2);">${g.en}</p>
+                <p class="text-xs mt-1" style="color: var(--muted);">${g.sub}</p>
+              </div>
+              <button type="button" data-pick-god="${g.id}" class="btn-primary w-full py-2.5 rounded-xl text-xs sm:text-sm">
+                ${active ? 'Chanting Now ✦' : 'Start Chanting'}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        godsGrid.querySelectorAll('[data-pick-god]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeId = btn.dataset.pickGod;
+            saveState();
+            renderAllDynamicUI();
+            document.getElementById('counter').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Switched to ${activeMantra().en}`);
+          });
+        });
+
+        // Stats & Streak Section
+        const streak = computeStreak();
+        const totalMalas = Math.floor(totalAll / 108);
+        const pct = Math.min(100, Math.round((todayCount / state.target) * 100));
+
+        document.getElementById('kpi-streak').textContent = `${streak} day${streak === 1 ? '' : 's'}`;
+        document.getElementById('kpi-total').textContent = totalAll;
+        document.getElementById('kpi-malas').textContent = totalMalas;
+        document.getElementById('kpi-goal-pct').textContent = `${pct}%`;
+        document.getElementById('kpi-goal-bar').style.width = `${pct}%`;
+        document.getElementById('kpi-goal-sub').textContent = `${todayCount} / ${state.target} chants`;
+
+        renderWeeklyChart();
+      }
+
+      function renderWeeklyChart() {
+        const barsEl = document.getElementById('weekly-chart-bars');
+        const labelsEl = document.getElementById('weekly-chart-labels');
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const items = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          items.push({ label: days[d.getDay()], val: state.daily[dayKey(d)] || 0 });
+        }
+        const max = Math.max(1, ...items.map(x => x.val));
+        barsEl.innerHTML = items.map(it => {
+          const h = it.val > 0 ? Math.max(10, Math.round((it.val / max) * 100)) : 3;
+          return `
+            <div class="flex-1 h-full flex flex-col justify-end items-center group">
+              <span class="text-[11px] font-bold mb-1.5" style="color: var(--accent-2);">${it.val}</span>
+              <div class="w-full max-w-[42px] rounded-t-xl transition-all duration-500"
+                   style="height: ${h}%; background: ${it.val > 0 ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)' : 'var(--border)'};">
+              </div>
+            </div>
+          `;
+        }).join('');
+        labelsEl.innerHTML = items.map(it => `<span>${it.label}</span>`).join('');
+      }
+
+      /* -----------------------------------------------------------------------
+         6. BUBBLE ZEN GAME
+         ----------------------------------------------------------------------- */
+      const BUBBLE_COLORS = [
+        'radial-gradient(circle at 30% 30%, #FFE082, #FF8C1A 65%, #C2410C)',
+        'radial-gradient(circle at 30% 30%, #F9A8D4, #FF4D8D 65%, #9D174D)',
+        'radial-gradient(circle at 30% 30%, #C4B5FD, #7C3AED 65%, #4C1D95)',
+        'radial-gradient(circle at 30% 30%, #FDE047, #EAB308 65%, #A16207)'
+      ];
+
+      function spawnBubble() {
+        const layer = document.getElementById('game-bubbles-layer');
+        if (!runtime.gameRunning || layer.children.length > 12) return;
+        const m = activeMantra();
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'zen-bubble';
+        const size = 66 + Math.round(Math.random() * 24);
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${6 + Math.random() * 80}%`;
+        b.style.background = BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)];
+        b.style.fontSize = size > 78 ? '0.9rem' : '0.78rem';
+        b.style.setProperty('--dur', `${6 + Math.random() * 3.5}s`);
+        b.style.setProperty('--sway', `${Math.round((Math.random() - 0.5) * 80)}px`);
+        b.textContent = m.hi;
+
+        b.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          const rect = b.getBoundingClientRect();
+          const parentRect = layer.getBoundingClientRect();
+          const pop = document.createElement('span');
+          pop.className = 'bubble-pop-fx';
+          pop.style.left = `${rect.left - parentRect.left + rect.width / 2}px`;
+          pop.style.top = `${rect.top - parentRect.top + rect.height / 2}px`;
+          layer.appendChild(pop);
+          setTimeout(() => pop.remove(), 420);
+          b.remove();
+          runtime.gamePops++;
+          document.getElementById('game-pop-count').textContent = runtime.gamePops;
+          chantOnce(true);
+        });
+        b.addEventListener('animationend', () => b.remove());
+        layer.appendChild(b);
+      }
+
+      function toggleGame() {
+        runtime.gameRunning = !runtime.gameRunning;
+        const btn = document.getElementById('game-toggle-btn');
+        const prompt = document.getElementById('game-empty-prompt');
+        if (runtime.gameRunning) {
+          btn.textContent = 'Pause Bubbles';
+          prompt.classList.add('hidden');
+          spawnBubble();
+          setTimeout(spawnBubble, 350);
+          runtime.gameSpawnId = setInterval(spawnBubble, 850);
+        } else {
+          btn.textContent = 'Start Bubbles';
+          clearInterval(runtime.gameSpawnId);
+          runtime.gameSpawnId = null;
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         7. SACRED TEXTS & 12 NAAM RENDERERS
+         ----------------------------------------------------------------------- */
+      function renderSacredText() {
+        const data = SACRED_TEXTS[runtime.textTab];
+        document.querySelectorAll('.text-tab-btn').forEach(b => {
+          const act = b.dataset.textTab === runtime.textTab;
+          b.className = `text-tab-btn ${act ? 'btn-primary' : 'btn-glass'} px-5 py-2.5 rounded-full text-xs sm:text-sm font-hi font-semibold`;
+        });
+        document.getElementById('sacred-text-card').innerHTML = `
+          <div class="text-center pb-5 mb-6 border-b" style="border-color: var(--border);">
+            <h3 class="font-hi font-bold text-2xl sm:text-3xl text-gradient">${data.title}</h3>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--muted);">${data.subtitle}</p>
+          </div>
+          <div id="sacred-text-body" class="font-hi text-center leading-loose space-y-5 max-h-[520px] overflow-y-auto custom-scroll pr-2" style="font-size: ${runtime.textSize}rem; color: var(--text);">
+            ${data.sections.map(sec => `
+              <div class="space-y-4">
+                <h4 class="font-bold text-lg pt-2" style="color: var(--accent-2);">${sec.heading}</h4>
+                ${sec.verses.map(v => `<p class="whitespace-pre-line pb-3 border-b last:border-b-0" style="border-color: var(--border);">${v}</p>`).join('')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderTwelveNaam() {
+        const list = TWELVE_NAAM[runtime.naamTab];
+        document.querySelectorAll('.naam-tab-btn').forEach(b => {
+          const act = b.dataset.naamTab === runtime.naamTab;
+          b.className = `naam-tab-btn ${act ? 'btn-primary' : ''} px-5 py-2 rounded-full text-xs sm:text-sm font-hi font-semibold cursor-pointer`;
+          if (!act) b.style.color = 'var(--muted)';
+        });
+        document.getElementById('twelve-naam-grid').innerHTML = list.map(item => `
+          <div class="glass-card glass-card-hover rounded-2xl p-4 flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-text);">${item.num}</span>
+            <div>
+              <h3 class="font-hi font-bold text-lg" style="color: var(--text);">${item.hi}</h3>
+              <p class="text-xs font-bold uppercase tracking-wider mt-0.5" style="color: var(--accent-2);">${item.en}</p>
+              <p class="text-xs mt-1 leading-relaxed" style="color: var(--muted);">${item.meaning}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /* -----------------------------------------------------------------------
+         8. CHOOSE A NAME MODAL
+         ----------------------------------------------------------------------- */
+      function renderNameModal(q = '') {
+        const listEl = document.getElementById('name-list');
+        const query = q.trim().toLowerCase();
+        const items = allMantras()
+          .filter(m => !query || m.en.toLowerCase().includes(query) || m.hi.includes(query))
+          .sort((a, b) => (state.favorites.includes(a.id) ? 0 : 1) - (state.favorites.includes(b.id) ? 0 : 1));
+
+        listEl.innerHTML = items.map(m => {
+          const active = m.id === state.activeId;
+          const fav = state.favorites.includes(m.id);
+          return `
+            <div data-pick="${m.id}" class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl cursor-pointer transition-colors"
+                 style="${active ? 'background: rgba(255,140,26,0.18); border: 1px solid var(--border-strong);' : 'border: 1px solid transparent;'}">
+              <div class="flex items-center gap-3 min-w-0">
+                <button type="button" data-fav="${m.id}" class="text-base cursor-pointer" style="color: ${fav ? 'var(--accent-2)' : 'var(--muted)'};">${fav ? '★' : '☆'}</button>
+                <span class="text-sm font-semibold truncate" style="color: var(--text);">${m.en}</span>
+              </div>
+              <span class="font-hi text-sm shrink-0" style="color: var(--accent-2);">${m.hi}</span>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-fav]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.fav;
+            state.favorites = state.favorites.includes(id) ? state.favorites.filter(x => x !== id) : [...state.favorites, id];
+            saveState();
+            renderNameModal(document.getElementById('name-search').value);
+          });
+        });
+
+        listEl.querySelectorAll('[data-pick]').forEach(row => {
+          row.addEventListener('click', () => {
+            state.activeId = row.dataset.pick;
+            saveState();
+            renderAllDynamicUI();
+            document.getElementById('name-modal').classList.add('hidden');
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         9. THEME, LANGUAGE & EVENT BINDINGS
+         ----------------------------------------------------------------------- */
+      function applyThemeAndLang() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const tObj = THEMES.find(t => t.id === state.theme) || THEMES[0];
+        document.getElementById('theme-label').textContent = tObj.label;
+
+        document.getElementById('lang-toggle-btn').textContent = state.lang === 'en' ? 'अ' : 'EN';
+        const dict = I18N[state.lang] || I18N.en;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+        });
+
+        document.getElementById('nav-sound-on').classList.toggle('hidden', !state.sound);
+        document.getElementById('nav-sound-off').classList.toggle('hidden', state.sound);
+      }
+
+      function bindEvents() {
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+          document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(a => {
+          a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+        });
+
+        // Header Controls
+        document.getElementById('nav-sound-btn').addEventListener('click', () => {
+          state.sound = !state.sound;
+          saveState();
+          applyThemeAndLang();
+          if (state.sound) playTempleBell(false);
+        });
+        document.getElementById('theme-cycle-btn').addEventListener('click', () => {
+          const idx = THEMES.findIndex(t => t.id === state.theme);
+          state.theme = THEMES[(idx + 1) % THEMES.length].id;
+          saveState();
+          applyThemeAndLang();
+          showToast(`Theme: ${THEMES[(idx + 1) % THEMES.length].label}`);
+        });
+        document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+          state.lang = state.lang === 'en' ? 'hi' : 'en';
+          saveState();
+          applyThemeAndLang();
+        });
+
+        // Counter Triggers (Click + Enter/Space)
+        document.getElementById('mala-orb-trigger').addEventListener('click', () => chantOnce(false));
+        document.getElementById('tap-chant-btn').addEventListener('click', () => chantOnce(false));
+        document.addEventListener('keydown', (e) => {
+          const modalOpen = !document.getElementById('name-modal').classList.contains('hidden') ||
+                            !document.getElementById('reset-modal').classList.contains('hidden');
+          const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+          if (modalOpen || ['input', 'textarea', 'select'].includes(tag)) return;
+          if (e.key === 'Enter' || e.code === 'Space') {
+            e.preventDefault();
+            chantOnce(false);
+          }
+        });
+
+        // Toolbar Actions
+        document.getElementById('btn-undo').addEventListener('click', undoChant);
+        document.getElementById('btn-target').addEventListener('click', () => {
+          state.target = TARGETS[(TARGETS.indexOf(state.target) + 1) % TARGETS.length];
+          saveState();
+          renderAllDynamicUI();
+          showToast(`Goal set to ${state.target}`);
+        });
+        document.getElementById('btn-countdown').addEventListener('click', () => {
+          state.countdown = !state.countdown;
+          saveState();
+          renderAllDynamicUI();
+        });
+        document.getElementById('btn-auto').addEventListener('click', () => {
+          if (runtime.autoId) {
+            clearInterval(runtime.autoId);
+            runtime.autoId = null;
+            showToast('Auto-Chant paused');
+          } else {
+            chantOnce(false);
+            runtime.autoId = setInterval(() => chantOnce(false), 1500);
+            showToast('Auto-Chant started (1.5s)');
+          }
+          renderAllDynamicUI();
+        });
+        document.getElementById('btn-fullscreen').addEventListener('click', () => {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+          else document.exitFullscreen?.().catch(() => {});
+        });
+
+        // Reset Modal
+        document.getElementById('btn-reset').addEventListener('click', () => {
+          document.getElementById('reset-target-name').textContent = activeMantra().en;
+          document.getElementById('reset-modal').classList.remove('hidden');
+        });
+        document.getElementById('reset-cancel').addEventListener('click', () => {
+          document.getElementById('reset-modal').classList.add('hidden');
+        });
+        document.getElementById('reset-confirm').addEventListener('click', () => {
+          state.counts[activeMantra().id] = 0;
+          runtime.sessionSec = 0;
+          document.getElementById('stat-timer').textContent = '00:00';
+          saveState();
+          renderAllDynamicUI();
+          document.getElementById('reset-modal').classList.add('hidden');
+          showToast('Counter reset to 0');
+        });
+
+        // Name Modal
+        document.getElementById('open-name-modal-btn').addEventListener('click', () => {
+          document.getElementById('name-search').value = '';
+          renderNameModal('');
+          document.getElementById('name-modal').classList.remove('hidden');
+        });
+        document.getElementById('close-name-modal').addEventListener('click', () => {
+          document.getElementById('name-modal').classList.add('hidden');
+        });
+        document.getElementById('name-search').addEventListener('input', (e) => renderNameModal(e.target.value));
+        document.getElementById('add-mantra-btn').addEventListener('click', () => {
+          const inp = document.getElementById('custom-mantra-input');
+          const val = inp.value.trim();
+          if (!val) return;
+          const id = 'custom-' + Date.now();
+          state.customMantras.push({ id, en: val, hi: val });
+          state.activeId = id;
+          inp.value = '';
+          saveState();
+          renderAllDynamicUI();
+          document.getElementById('name-modal').classList.add('hidden');
+          showToast(`Added "${val}"`);
+        });
+
+        // Game Controls
+        document.getElementById('game-toggle-btn').addEventListener('click', toggleGame);
+        document.getElementById('game-fs-btn').addEventListener('click', () => {
+          const pf = document.getElementById('game-playfield');
+          if (!document.fullscreenElement) pf.requestFullscreen?.().catch(() => {});
+          else document.exitFullscreen?.().catch(() => {});
+        });
+
+        // Sacred Texts Controls
+        document.querySelectorAll('.text-tab-btn').forEach(b => {
+          b.addEventListener('click', () => { runtime.textTab = b.dataset.textTab; renderSacredText(); });
+        });
+        document.getElementById('text-font-inc').addEventListener('click', () => {
+          runtime.textSize = Math.min(1.75, +(runtime.textSize + 0.125).toFixed(3));
+          const body = document.getElementById('sacred-text-body');
+          if (body) body.style.fontSize = `${runtime.textSize}rem`;
+        });
+        document.getElementById('text-font-dec').addEventListener('click', () => {
+          runtime.textSize = Math.max(0.875, +(runtime.textSize - 0.125).toFixed(3));
+          const body = document.getElementById('sacred-text-body');
+          if (body) body.style.fontSize = `${runtime.textSize}rem`;
+        });
+        document.getElementById('text-copy-btn').addEventListener('click', () => {
+          const data = SACRED_TEXTS[runtime.textTab];
+          const txt = [data.title, '', ...data.sections.flatMap(s => [s.heading, ...s.verses, ''])].join('\n');
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Sacred text copied!'); } catch (e) {}
+          document.body.removeChild(ta);
+        });
+
+        // 12 Naam Tabs
+        document.querySelectorAll('.naam-tab-btn').forEach(b => {
+          b.addEventListener('click', () => { runtime.naamTab = b.dataset.naamTab; renderTwelveNaam(); });
+        });
+
+        // Contact / Sankalp Form Validation
+        document.getElementById('sankalp-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('f-name').value.trim();
+          const email = document.getElementById('f-email').value.trim();
+          const msg = document.getElementById('f-msg').value.trim();
+          const eName = document.getElementById('err-name');
+          const eEmail = document.getElementById('err-email');
+          const eMsg = document.getElementById('err-msg');
+          const success = document.getElementById('form-success');
+
+          let ok = true;
+          if (name.length < 2) { eName.textContent = 'Please enter your full name.'; eName.classList.remove('hidden'); ok = false; }
+          else eName.classList.add('hidden');
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { eEmail.textContent = 'Please enter a valid email address.'; eEmail.classList.remove('hidden'); ok = false; }
+          else eEmail.classList.add('hidden');
+
+          if (msg.length < 10) { eMsg.textContent = 'Please write at least 10 characters for your Sankalp.'; eMsg.classList.remove('hidden'); ok = false; }
+          else eMsg.classList.add('hidden');
+
+          if (ok) {
+            success.classList.remove('hidden');
+            e.target.reset();
+            showToast('Sankalp offered successfully!');
+          } else {
+            success.classList.add('hidden');
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        spawnAmbientParticles();
+        buildMalaBeads();
+        applyThemeAndLang();
+        renderAllDynamicUI();
+        renderSacredText();
+        renderTwelveNaam();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
